@@ -3,10 +3,10 @@ import sys
 
 
 def main():
-    indir = "/input"
-    outdir = "/output"
+    indir = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
+    outdir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
 
-    # Allow an explicit input path argument; otherwise the only file in /input.
+    # Allow an explicit input path argument; otherwise the only file in indir.
     if len(sys.argv) > 1:
         inpath = sys.argv[1]
     else:
@@ -58,7 +58,7 @@ def main():
         pass
     with open(os.path.join(outdir, ident + ".out"), "wb") as fh:
         fh.write(out)
-        fh.write(10)
+        fh.write(b"\n")
 
 
 main()
